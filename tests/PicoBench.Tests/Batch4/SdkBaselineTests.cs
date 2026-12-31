@@ -12,8 +12,8 @@ using PicoBench.Tests.Batch0;
 /// and <c>docs/release-notes/batch0.md</c> §6 published that as the floor. All of
 /// it was retired on purpose: the package now requires the <b>.NET SDK 11 or
 /// newer</b> (<c>net11.0</c> is the only target framework), and the generator is
-/// compiled against <b>Roslyn 5.9+</b>, the floor SDK 10 shipped and every later
-/// compiler still loads.
+/// compiled against <b>Roslyn 5.12+</b>, the compiler the .NET SDK 11 ships and
+/// every later compiler still loads.
 /// </para>
 /// <para>
 /// With the old leg gone nothing failed when the promise drifted — a
@@ -25,8 +25,8 @@ using PicoBench.Tests.Batch0;
 /// </para>
 /// <para>
 /// They are deliberately a <b>floor</b> guard, not a ceiling (the deleted guard
-/// pinned "at most 4.8"): any version at or above 5.9 passes, in floating
-/// (<c>5.9.*</c>) or fixed (<c>5.9.0</c>) form, so a future bump stays a one-line
+/// pinned "at most 4.8"): any version at or above 5.12 passes, in floating
+/// (<c>5.12.*</c>) or fixed (<c>5.12.0</c>) form, so a future bump stays a one-line
 /// edit here rather than a test rewrite.
 /// </para>
 /// </summary>
@@ -36,7 +36,7 @@ public class SdkBaselineTests
 
     /// <summary>The Roslyn floor the generator compiles against.</summary>
     private const int FloorMajor = 5;
-    private const int FloorMinor = 9;
+    private const int FloorMinor = 12;
 
     /// <summary>
     /// The published statement every README must carry: the build/host floor.
@@ -44,8 +44,8 @@ public class SdkBaselineTests
     /// </summary>
     private const string RequiredSdkToken = "SDK 11";
 
-    /// <summary>The Roslyn floor, as the READMEs spell it (<c>**Roslyn 5.9+**</c>).</summary>
-    private const string RequiredRoslynToken = "Roslyn 5.9";
+    /// <summary>The Roslyn floor, as the READMEs spell it (<c>**Roslyn 5.12+**</c>).</summary>
+    private const string RequiredRoslynToken = "Roslyn 5.12";
 
     /// <summary>
     /// The retracted promise, in the forms it used to appear. A README that
@@ -112,17 +112,17 @@ public class SdkBaselineTests
     );
 
     /// <summary>
-    /// The central Roslyn version is at or above 5.9 — <b>and</b> it is declared
+    /// The central Roslyn version is at or above 5.12 — <b>and</b> it is declared
     /// exactly once, so no later <c>PackageVersion</c> can quietly re-pin it lower.
     /// <para>
     /// Expected before Batch 4: <b>RED</b> at <c>4.8</c> (the retracted floor);
-    /// green at <c>5.9.*</c>.
+    /// green at <c>5.12.*</c>.
     /// </para>
     /// </summary>
     [Test]
     [Property("Category", "Batch4")]
-    [Property("Batch4", "baseline: Roslyn 5.9 floor")]
-    public async Task CentralRoslynVersion_IsAtLeast59()
+    [Property("Batch4", "baseline: Roslyn 5.12 floor")]
+    public async Task CentralRoslynVersion_IsAtLeast512()
     {
         var props = Read("Directory.Packages.props");
         var versions = RoslynVersions(props).ToList();
@@ -146,7 +146,7 @@ public class SdkBaselineTests
             .IsTrue()
             .Because(
                 $"the generator is compiled against Roslyn {FloorMajor}.{FloorMinor}+, the "
-                    + $"compiler floor of SDK 10 and of every SDK after it; `{raw}` restores a "
+                    + $"compiler floor of SDK 11 and of every SDK after it; `{raw}` restores a "
                     + "floor the package no longer supports (Batch 4 withdrew SDK 8 / Roslyn 4.8). "
                     + $"Got {major}.{minor}."
             );
@@ -154,7 +154,7 @@ public class SdkBaselineTests
 
     /// <summary>
     /// No project or props file anywhere in the repository pins the Roslyn package
-    /// below 5.9, in <b>any</b> form: a downgrade does not have to happen in the
+    /// below 5.12, in <b>any</b> form: a downgrade does not have to happen in the
     /// central file to take effect, and a fixed version in a single csproj is
     /// exactly how the old <c>4.8</c> ceiling came back the last time.
     /// </summary>
@@ -203,7 +203,7 @@ public class SdkBaselineTests
 
     /// <summary>
     /// The English README — the file the package ships and the other nine are
-    /// translated from — states the SDK 11+ baseline and the Roslyn 5.9+ floor.
+    /// translated from — states the SDK 11+ baseline and the Roslyn 5.12+ floor.
     /// </summary>
     [Test]
     [Property("Category", "Batch4")]
@@ -289,17 +289,17 @@ public class SdkBaselineTests
     }
 
     /// <summary>
-    /// A version is at or above the floor when its leading minor is: <c>5.9</c>
-    /// and everything after it, and any higher major. <c>5.10</c> is above
-    /// <c>5.9</c>, which a string comparison would get backwards.
+    /// A version is at or above the floor when its leading minor is: <c>5.12</c>
+    /// and everything after it, and any higher major. <c>5.13</c> is above
+    /// <c>5.12</c>, which a string comparison would get backwards.
     /// </summary>
     private static bool IsAtLeastFloor(int major, int minor) =>
         major > FloorMajor || (major == FloorMajor && minor >= FloorMinor);
 
     /// <summary>
     /// The leading <c>major.minor</c> of <paramref name="raw"/>, reading a floating
-    /// band (<c>5.9.*</c>), a fixed version (<c>5.9.0</c>), a range
-    /// (<c>[5.9.0,6.0)</c>) and a prerelease (<c>5.9.0-beta.1</c>) the same way:
+    /// band (<c>5.12.*</c>), a fixed version (<c>5.12.0</c>), a range
+    /// (<c>[5.12.0,6.0)</c>) and a prerelease (<c>5.12.0-beta.1</c>) the same way:
     /// NuGet's floor is what the band starts at, not what it happens to resolve to
     /// on this machine.
     /// </summary>

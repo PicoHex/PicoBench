@@ -32,13 +32,18 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Roslyn. Floating the fix segment means "any 5.9.x", not "any 5.x": 5.9 is
-         the compiler floor this generator is built against - the one SDK 10
-         shipped, and the one every later SDK still loads - so a minor bump is a
-         deliberate edit here rather than something a restore can do on its own.
-         There is no ceiling at 4.8 any more - if a future bump breaks the
-         generator, the fix is in our code, not a pin. -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.*" />
+    <!-- Roslyn. Floating the fix segment means "any 5.12.x", not "any 5.x": 5.12 is
+         the compiler band this generator is built against - the one the .NET SDK
+         11 (11.0.101) ships, so an analyzer referencing it loads in the compiler
+         that builds every project here. Do NOT move this ahead of the SDK: 5.13
+         is published on nuget.org, but no released SDK compiler is newer than
+         5.12, and an analyzer asking for a newer Roslyn than the host compiler is
+         skipped with CS9057 - the generator would then not run at all, which is
+         exactly the failure this band exists to prevent. It moves when the SDK's
+         own compiler moves, as a deliberate edit here; a restore can never do it
+         on its own. And if a future bump breaks the generator, the fix is in our
+         code, never in a pin. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.*" />
 
     <!-- Build only (SourceLink), not shipped to consumers. -->
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.*" />
@@ -46,13 +51,13 @@
     <!-- Third party (Testably). Same band rule as the official packages: the
          promise is per maintainer, not per "is this a Microsoft package", so the
          fix segment floats here too. -->
-    <PackageVersion Include="System.IO.Abstractions" Version="23.0.*" />
+    <PackageVersion Include="System.IO.Abstractions" Version="23.1.*" />
 
     <!-- ValueTask support for netstandard2.0; also arrives transitively through
          Roslyn, which is what CentralPackageTransitivePinningEnabled settles. -->
     <PackageVersion Include="System.Threading.Tasks.Extensions" Version="4.6.*" />
 
     <!-- Third party test framework. -->
-    <PackageVersion Include="TUnit" Version="1.83.*" />
+    <PackageVersion Include="TUnit" Version="1.96.*" />
   </ItemGroup>
 </Project>

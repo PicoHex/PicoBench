@@ -37,7 +37,7 @@ dotnet add package PicoBench
 
 ### Prérequis
 
-- **SDK de compilation / hôte** — le **SDK .NET 11 ou plus récent** (`net11.0`). Tous les projets de ce dépôt ciblent uniquement `net11.0`, donc un SDK antérieur ne peut pas les compiler. Le générateur de source embarqué (`PicoBench.Generators`) est compilé contre **Roslyn 5.9+**, que tout compilateur à partir du SDK 11 charge tel quel ; un compilateur en dessous de ce seuil ignore l'analyseur avec un avertissement `CS9057`, et les points d'entrée générés manquent alors.
+- **SDK de compilation / hôte** — le **SDK .NET 11 ou plus récent** (`net11.0`). Tous les projets de ce dépôt ciblent uniquement `net11.0`, donc un SDK antérieur ne peut pas les compiler. Le générateur de source embarqué (`PicoBench.Generators`) est compilé contre **Roslyn 5.12+**, que tout compilateur à partir du SDK 11 charge tel quel ; un compilateur en dessous de ce seuil ignore l'analyseur avec un avertissement `CS9057`, et les points d'entrée générés manquent alors.
 - **Cibles d'exécution** — le package cible `netstandard2.0`, donc l'assembly compilé s'exécute sur .NET Framework 4.7.2+, .NET Core 2.0+ et .NET 5+. C'est une affirmation **d'exécution**, pas de compilation : ces consommateurs s'appuient eux aussi sur le même seuil **SDK 11 ou plus récent**.
 
 ## Démarrage Rapide

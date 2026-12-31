@@ -175,8 +175,9 @@ installed SDK 11 or newer builds the repository (an SDK 10 no longer does: the
 projects target `net11.0` and nothing else). Reproducibility is CI's job instead:
 `DOTNET_VERSION: 11.0.x` in `ci.yml` is the leg every job sets up, so the pipeline
 is built and tested on SDK 11 whatever else a runner image carries. The generator
-is compiled against **Roslyn 5.9+**, the floor SDK 10 shipped and every later
-compiler still loads. There is no SDK 8, SDK 9 or SDK 10 leg any more: the
+is compiled against **Roslyn 5.12+**, the compiler band the .NET SDK 11 ships
+and every later compiler still loads. There is no SDK 8, SDK 9 or SDK 10 leg
+any more: the
 `consumer-sdk8` job was retired together with the Roslyn 4.8 ceiling, because the
 package no longer claims to load in an older compiler (see
 `docs/release-notes/batch4.md`).

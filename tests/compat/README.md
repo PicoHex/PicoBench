@@ -1,7 +1,7 @@
 # Compatibility smoke tests
 
 **Baseline: the .NET SDK 11 or newer** (`net11.0`), with the generator
-compiled against **Roslyn 5.9+**. Everything in this directory is built by the
+compiled against **Roslyn 5.12+**. Everything in this directory is built by the
 same SDK the repository pins in `global.json`; the frameworks named below are
 *runtime* targets, never a lower build requirement.
 
@@ -34,7 +34,7 @@ unless the generated benchmark class produced its two results.
 
 `tests/compat/ConsumerSdk8/` is gone, together with the `consumer-sdk8` CI job
 and the Roslyn 4.8 ceiling guard that kept the generator loadable in that
-compiler. Reason: the repository ships against **Roslyn 5.9+** and the package
+compiler. Reason: the repository ships against **Roslyn 5.12+** and the package
 asks for the **.NET SDK 11 or newer**, so a project pinned to the SDK 8 compiler
 is no longer a supported consumer - a leg that runs it can only prove a promise
 nobody makes. Batch 4 records the change as deliberate and breaking for anyone
@@ -43,7 +43,7 @@ still on an older SDK (`docs/release-notes/batch4.md`).
 What replaces that guard is a *baseline* guard, not a ceiling:
 `tests/PicoBench.Tests/Batch4/SdkBaselineTests.cs` reads
 `Directory.Packages.props` and fails if `Microsoft.CodeAnalysis.CSharp` drops
-below `5.9` (floating or fixed form), and reads the READMEs and fails if the
+below `5.12` (floating or fixed form), and reads the READMEs and fails if the
 published support statement stops naming the SDK 11 or starts promising an older
 one. The C# 7.3 emission below is unrelated to the SDK floor and still holds.
 

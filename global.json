@@ -9,10 +9,11 @@
   // nothing else, so an SDK 10 cannot build them at all. There is no SDK 8 /
   // SDK 9 / SDK 10 promise any more, and no Roslyn 4.8 one either (see
   // docs/release-notes/batch4.md). The bundled source generator is still
-  // *compiled* against the Roslyn 5.9 floor - the compiler SDK 10 shipped - and
-  // a 5.9-built analyzer loads in every later compiler, SDK 11's included, so
-  // the analyzer keeps reaching consumers on a wider compiler range than the
-  // one this repository is built with.
+  // *compiled* against the Roslyn 5.12 floor - the compiler the .NET SDK 11
+  // (11.0.101) ships - so the analyzer loads in the compiler that builds this
+  // repository and in every newer one. The band never outruns the SDK: a Roslyn
+  // newer than the host compiler gets the analyzer skipped with CS9057, so 5.12
+  // moves only when the SDK's own compiler moves.
   //
   // NO SDK is pinned here, deliberately. The floor is declared where it belongs
   // now: the target framework (`net11.0`) states which SDK must be able to

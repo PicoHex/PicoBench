@@ -43,7 +43,7 @@ dotnet add reference ../PicoBench.Generators/PicoBench.Generators.csproj
 An **incremental source generator** (`IIncrementalGenerator`) that turns `[BenchmarkClass]`-decorated partial classes into full `IBenchmarkClass` implementations at compile time.
 
 - **Target**: netstandard2.0
-- **Dependency**: Microsoft.CodeAnalysis.CSharp 5.9.0
+- **Dependency**: Microsoft.CodeAnalysis.CSharp 5.12.0
 - **Output**: AOT-compatible C# with `global::` qualified calls and no reflection
 
 ### Key Files

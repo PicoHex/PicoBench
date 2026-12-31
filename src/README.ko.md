@@ -43,7 +43,7 @@ dotnet add reference ../PicoBench.Generators/PicoBench.Generators.csproj
 `[BenchmarkClass]`로 데코레이션된 partial 클래스를 컴파일 시점에 완전한 `IBenchmarkClass` 구현으로 바꾸는 **증분 소스 생성기**(`IIncrementalGenerator`)입니다.
 
 - **대상**: netstandard2.0
-- **의존성**: Microsoft.CodeAnalysis.CSharp 5.9.0
+- **의존성**: Microsoft.CodeAnalysis.CSharp 5.12.0
 - **출력**: `global::` 정규화 호출을 사용하고 리플렉션이 없는 AOT 호환 C#
 
 ### 주요 파일
